@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preview mobile — Google Meu Negócio — Noronha Barbearia</title>
+<style>
+  :root{
+    --dourado:#c9a24b;
+    --preto:#0d0d0d;
+    --azul-google:#1a73e8;
+    --cinza-texto:#5f6368;
+    --cinza-claro:#f1f3f4;
+    --verde:#188038;
+    --borda:#e0e0e0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Google Sans','Roboto',Arial,sans-serif;
+    background:#e8eaed;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:40px 16px;
+    gap:20px;
+  }
+  .legenda{
+    max-width:380px;
+    text-align:center;
+    color:#444;
+    font-size:.85rem;
+    line-height:1.5;
+  }
+  .legenda b{ color:var(--preto); }
+
+  .phone{
+    width:380px;
+    max-width:100%;
+    background:#fff;
+    border-radius:36px;
+    border:10px solid #111;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+    overflow:hidden;
+    position:relative;
+  }
+  .notch{
+    position:absolute;
+    top:0; left:50%;
+    transform:translateX(-50%);
+    width:120px; height:18px;
+    background:#111;
+    border-radius:0 0 14px 14px;
+    z-index:5;
+  }
+  .tela{
+    height:780px;
+    overflow-y:auto;
+    -ms-overflow-style:none;
+    scrollbar-width:none;
+  }
+  .tela::-webkit-scrollbar{ display:none; }
+
+  .statusbar{
+    height:34px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 18px;
+    font-size:.7rem;
+    font-weight:600;
+    color:#111;
+  }
+
+  .topbar{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:8px 14px;
+    border-bottom:1px solid var(--borda);
+  }
+  .topbar .voltar{ font-size:1.3rem; color:#444; }
+  .topbar .busca{
+    flex:1;
+    background:var(--cinza-claro);
+    border-radius:20px;
+    padding:8px 14px;
+    font-size:.85rem;
+    color:#444;
+  }
+
+  .fotos{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    grid-template-rows:1fr 1fr;
+    gap:2px;
+    height:180px;
+  }
+  .foto{
+    background:linear-gradient(135deg, var(--preto) 0%, #2b1d14 60%, var(--dourado) 130%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:rgba(255,255,255,.55);
+    font-size:.65rem;
+    text-align:center;
+    padding:6px;
+  }
+  .fotos .foto:first-child{ grid-row:span 2; }
+  .fotos .foto.mais::after{ content:''; }
+  .ver-fotos{
+    position:relative;
+  }
+  .ver-fotos .badge{
+    position:absolute;
+    bottom:10px; right:10px;
+    background:rgba(0,0,0,.55);
+    color:#fff;
+    font-size:.7rem;
+    padding:4px 10px;
+    border-radius:14px;
+  }
+
+  .info{
+    padding:16px 16px 6px;
+  }
+  .info h1{
+    font-size:1.35rem;
+    font-weight:600;
+    color:#111;
+    margin-bottom:4px;
+  }
+  .linha-rating{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:.85rem;
+    color:#444;
+    margin-bottom:6px;
+  }
+  .estrelas{ color:#fbbc04; font-size:.85rem; letter-spacing:1px; }
+  .nota{ font-weight:600; color:#111; }
+  .qtd-avaliacoes{ color:var(--azul-google); }
+  .categoria-linha{
+    font-size:.85rem;
+    color:var(--cinza-texto);
+    margin-bottom:8px;
+  }
+  .status-linha{
+    font-size:.85rem;
+    margin-bottom:14px;
+  }
+  .status-aberto{ color:var(--verde); font-weight:600; }
+  .exemplo-tag{
+    display:inline-block;
+    background:#fff3cd;
+    color:#7a5b00;
+    font-size:.62rem;
+    font-weight:600;
+    padding:1px 6px;
+    border-radius:4px;
+    margin-left:6px;
+    vertical-align:middle;
+  }
+
+  .acoes{
+    display:flex;
+    justify-content:space-around;
+    padding:8px 4px 18px;
+    border-bottom:1px solid var(--borda);
+  }
+  .acao{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    color:var(--azul-google);
+    font-size:.7rem;
+    width:70px;
+  }
+  .acao .icone{
+    width:42px; height:42px;
+    border-radius:50%;
+    background:#e8f0fe;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.2rem;
+  }
+
+  .bloco{
+    padding:14px 16px;
+    border-bottom:1px solid var(--borda);
+    font-size:.85rem;
+    color:#222;
+  }
+  .bloco .titulo-bloco{
+    font-size:.7rem;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    color:var(--cinza-texto);
+    margin-bottom:8px;
+    font-weight:600;
+  }
+  .linha-icone{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:10px;
+  }
+  .linha-icone:last-child{ margin-bottom:0; }
+  .linha-icone .ic{ width:20px; text-align:center; color:var(--cinza-texto); }
+  .linha-icone .txt{ flex:1; line-height:1.4; }
+  .linha-icone .txt a{ color:var(--azul-google); text-decoration:none; }
+  .destaque-horario{ color:var(--verde); font-weight:600; }
+
+  .reviews-preview{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding-top:4px;
+  }
+  .review-card{
+    flex:0 0 200px;
+    background:var(--cinza-claro);
+    border-radius:10px;
+    padding:12px;
+  }
+  .review-card .autor{ font-weight:600; font-size:.8rem; margin-bottom:2px; }
+  .review-card .estrelas{ margin-bottom:6px; display:block; }
+  .review-card .texto{ font-size:.75rem; color:#444; line-height:1.4; }
+
+  .rodape-fake{
+    padding:18px 16px 30px;
+    text-align:center;
+    font-size:.7rem;
+    color:#aaa;
+  }
+</style>
+</head>
+<body>
+
+<div class="legenda">
+  <b>Preview — como o perfil do Google Meu Negócio apareceria no celular</b><br>
+  Mockup pra aprovação. Fotos, nota e avaliações estão marcadas como <span style="color:#7a5b00">exemplo</span> — entram de verdade quando o Charles subir as fotos reais e os clientes avaliarem.
+</div>
+
+<div class="phone">
+  <div class="notch"></div>
+  <div class="tela">
+
+    <div class="statusbar">
+      <span>9:41</span>
+      <span>●●● 5G 100%</span>
+    </div>
+
+    <div class="topbar">
+      <span class="voltar">←</span>
+      <div class="busca">barbearia em guaporé</div>
+    </div>
+
+    <div class="fotos ver-fotos">
+      <div class="foto">Foto da fachada<br>(a subir)</div>
+      <div class="foto">Foto do ambiente<br>(a subir)</div>
+      <div class="foto">Foto do corte<br>(a subir)</div>
+      <div class="badge">+8 fotos</div>
+    </div>
+
+    <div class="info">
+      <h1>Noronha Barbearia</h1>
+      <div class="linha-rating">
+        <span class="nota">4,9</span>
+        <span class="estrelas">★★★★★</span>
+        <span class="qtd-avaliacoes">(14)</span>
+        <span class="exemplo-tag">exemplo</span>
+      </div>
+      <div class="categoria-linha">Barbearia · Pinheirinho, Guaporé - RS</div>
+      <div class="status-linha">
+        <span class="status-aberto">Aberto</span> · Atende sob consulta — confirme o horário pelo WhatsApp
+      </div>
+    </div>
+
+    <div class="acoes">
+      <div class="acao">
+        <div class="icone">📍</div>
+        Rota
+      </div>
+      <div class="acao">
+        <div class="icone">📞</div>
+        Ligar
+      </div>
+      <div class="acao">
+        <div class="icone">💬</div>
+        WhatsApp
+      </div>
+      <div class="acao">
+        <div class="icone">🌐</div>
+        Site
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="titulo-bloco">Localização</div>
+      <div class="linha-icone">
+        <div class="ic">📍</div>
+        <div class="txt">Rua Euclides da Cunha, 48 — Pinheirinho, Guaporé/RS</div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="titulo-bloco">Horário</div>
+      <div class="linha-icone">
+        <div class="ic">🕒</div>
+        <div class="txt">
+          Atendimento sob consulta — sem horário fixo<br>
+          <span class="destaque-horario">Confirme disponibilidade pelo WhatsApp</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="titulo-bloco">Contato</div>
+      <div class="linha-icone">
+        <div class="ic">💬</div>
+        <div class="txt"><a href="#">(54) 99947-982</a> — WhatsApp</div>
+      </div>
+      <div class="linha-icone">
+        <div class="ic">🌐</div>
+        <div class="txt"><a href="#">site da Noronha Barbearia</a></div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="titulo-bloco">Avaliações <span class="exemplo-tag">exemplo</span></div>
+      <div class="reviews-preview">
+        <div class="review-card">
+          <div class="autor">Lucas M.</div>
+          <span class="estrelas">★★★★★</span>
+          <div class="texto">"Corte top, atendimento bom e rápido."</div>
+        </div>
+        <div class="review-card">
+          <div class="autor">Rafael S.</div>
+          <span class="estrelas">★★★★★</span>
+          <div class="texto">"Atendimento de bairro, do jeito que gosto."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rodape-fake">Mockup de apresentação — não é o perfil real ainda</div>
+
+  </div>
+</div>
+
+</body>
+</html>

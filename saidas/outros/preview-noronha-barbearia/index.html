@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+<title>Noronha Barbearia — Guaporé, RS</title>
+<style>
+  :root{
+    --preto:#0d0d0d;
+    --dourado:#c9a24b;
+    --dourado-claro:#e3c878;
+    --madeira:#2b1d14;
+    --branco:#f5f1e8;
+    --cinza:#1a1a1a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{ touch-action:pan-x pan-y; scroll-behavior:smooth; }
+  body{
+    font-family:'Georgia', 'Times New Roman', serif;
+    background:var(--preto);
+    color:var(--branco);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-user-select:none;
+    -moz-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
+    -webkit-touch-callout:none;
+    touch-action:pan-x pan-y;
+  }
+  img{ max-width:100%; -webkit-user-drag:none; }
+  header{
+    background:linear-gradient(180deg, var(--madeira) 0%, var(--preto) 100%);
+    padding:60px 20px 80px;
+    text-align:center;
+    border-bottom:2px solid var(--dourado);
+  }
+  header .logo{
+    font-size:2.6rem;
+    letter-spacing:4px;
+    color:var(--dourado);
+    text-transform:uppercase;
+    font-weight:bold;
+  }
+  header .sub{
+    margin-top:10px;
+    color:var(--branco);
+    font-size:1.1rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    opacity:.85;
+  }
+  nav{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-top:30px;
+    flex-wrap:wrap;
+  }
+  nav a{
+    color:var(--branco);
+    text-decoration:none;
+    font-size:.95rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    border-bottom:1px solid transparent;
+    transition:.2s;
+  }
+  nav a:hover{ border-bottom:1px solid var(--dourado); color:var(--dourado-claro); }
+
+  .hero-cta{
+    margin-top:40px;
+  }
+  .btn{
+    display:inline-block;
+    background:var(--dourado);
+    color:var(--preto);
+    padding:14px 34px;
+    border-radius:2px;
+    text-decoration:none;
+    font-weight:bold;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-size:.9rem;
+    transition:.2s;
+  }
+  .btn:hover{ background:var(--dourado-claro); }
+
+  section{
+    padding:70px 20px;
+    max-width:1000px;
+    margin:0 auto;
+  }
+  h2{
+    color:var(--dourado);
+    text-align:center;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:1.6rem;
+    margin-bottom:40px;
+  }
+  h2::after{
+    content:'';
+    display:block;
+    width:60px;
+    height:2px;
+    background:var(--dourado);
+    margin:14px auto 0;
+  }
+
+  .destaques{
+    padding:36px 20px 0;
+    max-width:1000px;
+    margin:0 auto;
+  }
+  .destaques-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(140px,1fr));
+    gap:20px;
+  }
+  .destaque-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    text-align:center;
+  }
+  .destaque-item .bolha{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:var(--cinza);
+    border:1px solid #2e2e2e;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.25s;
+  }
+  .destaque-item:hover .bolha{
+    border-color:var(--dourado);
+    transform:translateY(-3px) scale(1.05);
+  }
+  .destaque-item .bolha svg{ width:26px; height:26px; }
+  .destaque-item span{
+    font-size:.8rem;
+    letter-spacing:.5px;
+    opacity:.85;
+    max-width:130px;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.show{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .servicos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:24px;
+  }
+  .servico-card{
+    background:var(--cinza);
+    border:1px solid #2e2e2e;
+    border-radius:6px;
+    padding:30px 24px;
+    text-align:center;
+    transition:.25s;
+  }
+  .servico-card:hover{
+    border-color:var(--dourado);
+    transform:translateY(-4px);
+  }
+  .servico-card .icone{ margin-bottom:14px; display:flex; justify-content:center; }
+  .servico-card .icone svg{ width:50px; height:50px; }
+  .servico-card h3{
+    color:var(--dourado-claro);
+    font-size:1.1rem;
+    letter-spacing:1px;
+    margin-bottom:8px;
+    text-transform:uppercase;
+  }
+  .servico-card p{ font-size:.9rem; opacity:.8; }
+
+  .sobre{
+    background:var(--cinza);
+    border-radius:10px;
+    padding:50px 40px;
+    text-align:center;
+  }
+  .sobre p{ font-size:1.05rem; max-width:680px; margin:0 auto 16px; opacity:.9; }
+
+  .localizacao{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+  }
+  @media (max-width:700px){ .localizacao{ grid-template-columns:1fr; } }
+  .endereco-box{
+    background:var(--cinza);
+    border-left:3px solid var(--dourado);
+    padding:30px;
+    border-radius:6px;
+  }
+  .endereco-box p{ margin-bottom:10px; }
+  .endereco-box strong{ color:var(--dourado-claro); }
+  .mapa-placeholder{
+    background:var(--cinza);
+    border:1px dashed #444;
+    border-radius:6px;
+    height:260px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#777;
+    font-size:.9rem;
+    text-align:center;
+    padding:20px;
+  }
+
+  .contato{
+    text-align:center;
+    background:linear-gradient(180deg, var(--preto) 0%, var(--madeira) 100%);
+    border-top:2px solid var(--dourado);
+  }
+  .contato p{ opacity:.85; margin-bottom:24px; }
+  .horarios{
+    display:inline-block;
+    text-align:left;
+    margin:30px auto 0;
+    font-size:.95rem;
+    opacity:.85;
+  }
+  .horarios div{ display:flex; justify-content:space-between; gap:40px; padding:4px 0; border-bottom:1px solid #2e2e2e; }
+
+  footer{
+    text-align:center;
+    padding:30px 20px;
+    font-size:.8rem;
+    opacity:.5;
+    border-top:1px solid #2e2e2e;
+  }
+
+  @media (max-width:600px){
+    header{ padding:40px 16px 60px; }
+    header .logo{ font-size:1.8rem; letter-spacing:2px; }
+    header .sub{ font-size:.9rem; letter-spacing:1px; }
+    nav{ gap:18px; }
+    nav a{ font-size:.85rem; }
+    section{ padding:50px 16px; }
+    h2{ font-size:1.3rem; }
+    .sobre{ padding:30px 20px; }
+    .horarios div{ flex-direction:column; gap:4px; }
+    .destaques{ padding:24px 16px 0; }
+    .destaques-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Noronha Barbearia</div>
+  <div class="sub">Tradição, estilo e precisão em cada corte</div>
+  <nav>
+    <a href="#servicos">Serviços</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#localizacao">Localização</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <div class="hero-cta">
+    <a class="btn" href="https://wa.me/555499947982?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Noronha%20Barbearia%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank">Agendar horário</a>
+  </div>
+</header>
+
+<div class="destaques">
+  <div class="destaques-grid">
+    <div class="destaque-item reveal">
+      <div class="bolha">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--dourado)" stroke-width="1.8">
+          <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+          <path d="M3 9h18M8 3v4M16 3v4"></path>
+        </svg>
+      </div>
+      <span>Desde 2019 na região</span>
+    </div>
+    <div class="destaque-item reveal">
+      <div class="bolha">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--dourado)" stroke-width="1.8">
+          <path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z"></path>
+          <circle cx="12" cy="9" r="2.5"></circle>
+        </svg>
+      </div>
+      <span>Bairro Pinheirinho, Guaporé</span>
+    </div>
+    <div class="destaque-item reveal">
+      <div class="bolha">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--dourado)" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3.5 2"></path>
+        </svg>
+      </div>
+      <span>Horário sob consulta</span>
+    </div>
+    <div class="destaque-item reveal">
+      <div class="bolha">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--dourado)" stroke-width="1.8">
+          <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z"></path>
+        </svg>
+      </div>
+      <span>Agendamento direto pelo WhatsApp</span>
+    </div>
+  </div>
+</div>
+
+<section id="servicos">
+  <h2>Serviços</h2>
+  <div class="servicos">
+    <div class="servico-card reveal">
+      <div class="icone">
+        <svg viewBox="0 0 100 100">
+          <circle cx="35" cy="75" r="10" fill="none" stroke="var(--dourado)" stroke-width="4"></circle>
+          <circle cx="65" cy="75" r="10" fill="none" stroke="var(--dourado)" stroke-width="4"></circle>
+          <path d="M40,68 L75,25" stroke="var(--dourado)" stroke-width="4" stroke-linecap="round"></path>
+          <path d="M60,68 L25,25" stroke="var(--dourado)" stroke-width="4" stroke-linecap="round"></path>
+          <circle cx="50" cy="46" r="3" fill="var(--dourado)"></circle>
+        </svg>
+      </div>
+      <h3>Corte Normal</h3>
+      <p>Corte clássico, feito com atenção a cada detalhe.</p>
+    </div>
+    <div class="servico-card reveal">
+      <div class="icone">
+        <svg viewBox="0 0 100 100">
+          <rect x="30" y="18" width="40" height="55" rx="6" fill="none" stroke="var(--dourado)" stroke-width="4"></rect>
+          <rect x="38" y="28" width="24" height="8" rx="2" fill="var(--dourado)"></rect>
+          <rect x="34" y="73" width="32" height="10" fill="var(--dourado)"></rect>
+          <path d="M38,83 L38,92 M46,83 L46,92 M54,83 L54,92 M62,83 L62,92" stroke="var(--dourado)" stroke-width="3" stroke-linecap="round"></path>
+        </svg>
+      </div>
+      <h3>Corte Degradê</h3>
+      <p>Acabamento moderno e bem definido, na régua.</p>
+    </div>
+    <div class="servico-card reveal">
+      <div class="icone">
+        <svg viewBox="0 0 100 100">
+          <polygon points="30,72 82,15 92,24 38,82" fill="var(--dourado)"></polygon>
+          <path d="M30,74 L8,92" stroke="var(--dourado)" stroke-width="11" stroke-linecap="round"></path>
+          <circle cx="31" cy="73" r="4.5" fill="var(--preto)"></circle>
+        </svg>
+      </div>
+      <h3>Corte e Barba</h3>
+      <p>O combo completo pra sair pronto pra qualquer ocasião.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <h2>Sobre a barbearia</h2>
+  <div class="sobre reveal">
+    <p>A Noronha Barbearia atende em Guaporé, no bairro Pinheirinho, com foco em corte de qualidade e atendimento próximo. Cada cliente é tratado pelo nome, com o cuidado de quem entende de tradição e de tesoura.</p>
+    <p><strong style="color:var(--dourado-claro);">Desde 2019</strong> cortando cabelo na região.</p>
+  </div>
+</section>
+
+<section id="localizacao">
+  <h2>Localização</h2>
+  <div class="localizacao">
+    <div class="endereco-box reveal">
+      <p><strong>Endereço:</strong><br>Rua Euclides da Cunha, 48</p>
+      <p><strong>Bairro:</strong> Pinheirinho</p>
+      <p><strong>Município:</strong> Guaporé — RS</p>
+      <p><strong>CEP:</strong> 99200-000</p>
+    </div>
+    <div class="mapa-placeholder reveal" style="padding:0; border:none; height:260px; overflow:hidden;">
+      <iframe
+        src="https://www.google.com/maps?q=-28.8546007,-51.883948&z=17&output=embed"
+        width="100%" height="100%" style="border:0;" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <h2>Contato e horários</h2>
+  <p>Fale agora pelo WhatsApp e garanta seu horário.</p>
+  <a class="btn" href="https://wa.me/555499947982?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Noronha%20Barbearia%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank">Falar no WhatsApp</a>
+  <p style="text-align:center; margin-top:20px; opacity:.85;">Atendimento sob consulta, confirme no WhatsApp</p>
+</section>
+
+<footer>
+  Noronha Barbearia, Guaporé/RS
+</footer>
+
+<script>
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('selectstart', e => e.preventDefault());
+  document.addEventListener('copy', e => e.preventDefault());
+  document.addEventListener('cut', e => e.preventDefault());
+  document.addEventListener('dragstart', e => e.preventDefault());
+
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && ['c','x','+','-','='].includes(e.key)) {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener('wheel', e => {
+    if (e.ctrlKey) e.preventDefault();
+  }, { passive:false });
+
+  document.addEventListener('touchmove', e => {
+    if (e.touches.length > 1) e.preventDefault();
+  }, { passive:false });
+
+  let ultimoToque = 0;
+  document.addEventListener('touchend', e => {
+    const agora = Date.now();
+    if (agora - ultimoToque <= 300) e.preventDefault();
+    ultimoToque = agora;
+  }, { passive:false });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('show'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
